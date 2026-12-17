@@ -26,14 +26,19 @@ body {
 .Mainprompt { width: 100%; max-width: 900px; }
 .image {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: clamp(100px, 40vh, 460px);
   height: clamp(100px, 40dvh, 460px);
   margin: 0 auto;
   object-fit: contain;
 }
-.text { margin: 12px auto 20px; }
+/* Both text states occupy the same grid cell; hidden text reserves space. */
+.text { margin: 12px auto 20px; display: grid; align-items: center; }
+.text-initial, .text-reply { grid-area: 1 / 1; min-width: 0; }
+.text-reply { visibility: hidden; }
+.reacted .text-initial { visibility: hidden; }
+.reacted .text-reply { visibility: visible; }
 .hh, .pp {
   -webkit-text-stroke: clamp(0.7px, 0.2vw, 2px) #71004f;
   overflow-wrap: break-word;
@@ -41,15 +46,19 @@ body {
 }
 .hh { font-weight: 900; font-size: clamp(30px, 6vw, 60px); margin: 0 0 12px; }
 .pp { font-weight: 800; font-size: clamp(23px, 4.5vw, 40px); font-style: oblique; margin: 0; }
+/* The empty slot stays in the layout when No becomes position: fixed. */
 .buttons { display: flex; justify-content: center; gap: 20px; }
+.no-slot { width: 112px; height: 52px; flex: 0 0 112px; }
+.finished .buttons { visibility: hidden; }
 .button {
   background-color: #ff4d79;
   color: #fff;
   padding: 10px 30px;
   border: 0;
   border-radius: 10px;
-  min-height: 48px;
-  min-width: 80px;
+  width: 112px;
+  height: 52px;
+  flex: 0 0 112px;
   font: 26px Georgia, "Times New Roman", serif;
   cursor: pointer;
   position: relative;
